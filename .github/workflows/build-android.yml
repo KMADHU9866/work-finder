@@ -23,7 +23,7 @@ jobs:
       - name: Generate Android project files
         run: flutter create --platforms=android .
         
-              - name: Add GPS permissions
+      - name: Add GPS permissions
         run: |
           python3 - <<'PY'
           from pathlib import Path
