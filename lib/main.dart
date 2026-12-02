@@ -184,6 +184,14 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
           ),
+                    FilledButton.icon(
+            onPressed: _getCurrentLocation,
+            icon: const Icon(Icons.my_location),
+            label: Text(widget.tr(
+              'Find Workers Near Me',
+              'నా దగ్గర కార్మికులను కనుగొనండి',
+            )),
+          ),
           const SizedBox(height: 20),
           Text(widget.tr('Browse by work', 'పని రకం ద్వారా వెతకండి'),
               style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
@@ -240,6 +248,42 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+   Future<void> _getCurrentLocation() async {
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+    if (!serviceEnabled) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please turn on phone location')),
+      );
+      return;
+    }
+
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.deniedForever) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Location permission is required')),
+      );
+      return;
+    }
+
+    final position = await Geolocator.getCurrentPosition();
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'Your location: ${position.latitude}, ${position.longitude}',
+        ),
+      ),
+    );
+   }
   Widget _emptyState() => Padding(
     padding: const EdgeInsets.symmetric(vertical: 28),
     child: Center(child: Text(widget.tr('No workers found. Try another search.',
