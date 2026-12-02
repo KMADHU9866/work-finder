@@ -26,14 +26,7 @@ class WorkFinderApp extends StatefulWidget {
 
 class _WorkFinderAppState extends State<WorkFinderApp> {
   bool telugu = false;
-  final List<Worker> workers = [
-    Worker(name: 'Ravi Kumar', skill: 'Electrician', city: 'Vijayawada',
-        state: 'Andhra Pradesh', phone: '9000000001', wage: '₹700/day', experience: '5 years'),
-    Worker(name: 'Suresh', skill: 'Plumber', city: 'Hyderabad',
-        state: 'Telangana', phone: '9000000002', wage: '₹650/day', experience: '7 years'),
-    Worker(name: 'Ramesh', skill: 'Carpenter', city: 'Visakhapatnam',
-        state: 'Andhra Pradesh', phone: '9000000003', wage: '₹800/day', experience: '8 years'),
-  ];
+  final List<Worker> workers = [];
 
   String tr(String en, String te) => telugu ? te : en;
 
