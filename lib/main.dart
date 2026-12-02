@@ -75,9 +75,35 @@ class _HomePageState extends State<HomePage> {
   final searchController = TextEditingController();
   String selectedSkill = 'All';
   final categories = const [
-    'All', 'Electrician', 'Plumber', 'Carpenter', 'Painter',
-    'Mason', 'Welder', 'Agricultural Labour', 'Other'
-  ];
+  'All',
+  'Electrician',
+  'Plumber',
+  'Carpenter',
+  'Painter',
+  'Mason',
+  'Construction Helper',
+  'Welder',
+  'Agricultural Labour',
+  'Farm Worker',
+  'Driver',
+  'Delivery Worker',
+  'Cook',
+  'Hotel Staff',
+  'House Cleaner',
+  'Domestic Worker',
+  'Tailor',
+  'Security Guard',
+  'Gardener',
+  'Factory Worker',
+  'Shop Assistant',
+  'Mechanic',
+  'AC Technician',
+  'Home Nurse',
+  'Care Worker',
+  'Other Skilled Worker',
+  'Other Unskilled Worker',
+  'Other'
+];
 
   @override
   void dispose() {
